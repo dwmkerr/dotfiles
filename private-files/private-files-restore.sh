@@ -89,6 +89,15 @@ if [[ $yesno =~ ^[Yy] ]]; then
     aws s3 sync --profile "${profile}" "s3://${bucket}/identities/iterm2" "${dest}iterm2" --exclude "*" --include "*.json"
 fi
 
+echo -n "Restore private shell config (OAuth tokens, work profiles)? (Warning, will overwrite existing) [y/n]: "
+read yesno
+if [[ $yesno =~ ^[Yy] ]]; then
+    dest="$HOME/.shell.private.d/"
+    mkdir -p "${dest}"
+    aws s3 sync --profile "${profile}" "s3://${bucket}/shell.private.d" "${dest}"
+    find "${dest}" -maxdepth 1 -type f -exec chmod 0600 {} \;
+fi
+
 # Restore Boxes config.
 if ask "Restore '~/boxes.json'" N; then
     restore_safe "s3://${bucket}/boxes.json" ~/.boxes.json
