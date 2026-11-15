@@ -85,18 +85,19 @@ When creating pull requests, use this simple format:
 # Browser Automation
 
 **`claude-in-chrome` is disabled by company policy — do not use it.** Use the
-**playwright-edge** MCP server (`mcp__playwright-edge__*`) by default for all browser
+**browserdeck** MCP server (`mcp__browserdeck__*`) by default for all browser
 automation.
 
-It runs its own persistent profile, separate from the real Edge browser, so logins
-survive between sessions but must be done manually the first time (Google/2FA logins
-cannot be automated).
+Call `browser_session` with a task name first (e.g. `substack`, `linkedin`). Each
+named session keeps its own tabs and persistent logins, so reuse the same name for
+the same site. Logins must be done manually the first time (Google/2FA logins cannot
+be automated). Agents on different session names can run concurrently.
 
 Google account: `dwmkerr@gmail.com`.
 
-Only reach for `playwright` (chromium), `playwright-firefox`, or `playwright-safari`
-when a task genuinely needs a second, concurrent browser — one agent per MCP server,
-since each server shares a single browser context and active-tab pointer.
+Only fall back to `playwright-edge`, `playwright` (chromium), `playwright-firefox`, or
+`playwright-safari` if browserdeck is unavailable or a task needs a specific browser
+engine.
 
 # Memory
 
