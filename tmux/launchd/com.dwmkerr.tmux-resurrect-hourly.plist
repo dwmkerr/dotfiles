@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.dwmkerr.tmux-resurrect-hourly</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>__SCRIPT__</string>
+        <string>save-all</string>
+    </array>
+    <!-- launchd runs a missed slot once on wake, so a sleeping laptop catches up. -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Minute</key>
+        <integer>59</integer>
+    </dict>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>__HOME__/Library/Logs/tmux-resurrect-auto.log</string>
+    <key>StandardErrorPath</key>
+    <string>__HOME__/Library/Logs/tmux-resurrect-auto.log</string>
+</dict>
+</plist>

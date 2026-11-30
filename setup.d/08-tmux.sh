@@ -8,6 +8,8 @@ if ask "$os: Install/Update tmux?" Y; then
         sudo apt-get install -y tmux
     fi
     ensure_symlink "$(pwd)/tmux/tmux.conf" "$HOME/.tmux.conf"
+    mkdir -p "$HOME/.tmux"
+    ensure_symlink "$(pwd)/tmux/resurrect-auto.sh" "$HOME/.tmux/resurrect-auto.sh"
 fi
 
 # Install the TMux Plugin Manager.
