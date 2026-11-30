@@ -88,8 +88,6 @@ _identity_load() {
         echo "Warning: identity '${IDENTITY_NAME}' has no GitHub token - gh will use the default login." >&2
     fi
 
-    export TMUX_RESURRECT_DIR="$HOME/.local/share/tmux/resurrect/$IDENTITY_NAME"
-
     # Store color/icon/blocklist for prompt and hooks.
     export IDENTITY_COLOR="$IDENTITY_COLOR"
     export IDENTITY_ICON="$IDENTITY_ICON"
@@ -110,7 +108,6 @@ _identity_clear_env() {
         unset GIT_CONFIG_COUNT
     fi
     unset GH_TOKEN GIT_SSH_COMMAND AWS_PROFILE CLAUDE_CONFIG_DIR
-    unset TMUX_RESURRECT_DIR
     # Enumerate IDENTITY_* explicitly. `${!IDENTITY_@}` is bash-only and
     # breaks under zsh with "bad substitution".
     unset IDENTITY_NAME IDENTITY_GIT_NAME IDENTITY_GIT_EMAIL \
