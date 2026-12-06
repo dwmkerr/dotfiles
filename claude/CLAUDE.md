@@ -99,6 +99,16 @@ Only fall back to `playwright-edge`, `playwright` (chromium), `playwright-firefo
 `playwright-safari` if browserdeck is unavailable or a task needs a specific browser
 engine.
 
+# Design Board Links
+
+Never give a design canvas link (claude.ai Design artifact) without the `#artboard-<id>` fragment that opens the exact board. One link per board.
+
+The id is the last 12 hex characters of the cyrb53 hash of the board's file name (e.g. `Main.dc.html`):
+
+```bash
+node -e 'function c(s){let a=0xdeadbeef,b=0x41c6ce57;for(const ch of s){const x=ch.charCodeAt(0);a=Math.imul(a^x,2654435761);b=Math.imul(b^x,1597334677)}a=Math.imul(a^(a>>>16),2246822507);a^=Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507);b^=Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(16).padStart(14,"0").slice(-12)}for(const n of process.argv.slice(1))console.log(n,c(n))' Main.dc.html
+```
+
 # Memory
 
 Never write to Claude Code's auto memory (the `memory/` directory and `MEMORY.md`); it is unstructured. When something seems worth remembering, ask me what it is for, and we will decide together where that knowledge should live.
