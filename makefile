@@ -21,6 +21,8 @@ link: # Creates symbolic links.
 	ln -sfn ${PWD}/vim/coc-settings.json ~/.vim/coc-settings.json
 	ln -sfn ${PWD}/vim/coc-settings.json ~/.config/nvim/coc-settings.json
 	ln -sfn ${PWD}/tmux/tmux.conf ~/.tmux.conf
+	mkdir -p ~/.tmux
+	ln -sfn ${PWD}/tmux/resurrect-auto.sh ~/.tmux/resurrect-auto.sh
 	mkdir -p ~/.config/kitty && ln -sfn ${PWD}/terminal/kitty/kitty.conf ~/.config/kitty/kitty.conf
 	ln -sfn ${PWD}/terminal/kitty/macos-launch-services-cmdline ~/.config/kitty/macos-launch-services-cmdline
 	ln -sfn ${PWD}/ack/ackrc ~/.ackrc
@@ -37,6 +39,21 @@ link: # Creates symbolic links.
 	@if [ -d ~/.claude/hooks ] && [ ! -L ~/.claude/hooks ]; then echo "error: ~/.claude/hooks is a real directory, move it aside then re-run"; else ln -sfn ${PWD}/claude/hooks ~/.claude/hooks; fi
 	mkdir -p ~/.config/opencode/plugin
 	ln -sfn ${PWD}/opencode/plugin/tmux-notify.js ~/.config/opencode/plugin/tmux-notify.js || echo "error: can't link opencode tmux-notify.js"
+
+.PHONY: tmux-autosave
+# Saves every tmux server at :59 each hour, and before sleep when sleepwatcher
+# is installed (brew install sleepwatcher).
+tmux-autosave: # Install launchd agents that save tmux sessions.
+	@mkdir -p ~/Library/LaunchAgents ~/Library/Logs
+	@for name in hourly $$(command -v sleepwatcher >/dev/null && echo sleep); do \
+		plist=~/Library/LaunchAgents/com.dwmkerr.tmux-resurrect-$$name.plist; \
+		launchctl bootout gui/$$(id -u) "$$plist" 2>/dev/null || true; \
+		sed -e "s|__SCRIPT__|${PWD}/tmux/resurrect-auto.sh|" -e "s|__HOME__|$$HOME|g" \
+			-e "s|__SLEEPWATCHER__|$$(command -v sleepwatcher)|" \
+			tmux/launchd/com.dwmkerr.tmux-resurrect-$$name.plist > "$$plist"; \
+		launchctl bootstrap gui/$$(id -u) "$$plist" && echo "Loaded $$plist"; \
+	done
+	@command -v sleepwatcher >/dev/null || echo "sleepwatcher not installed: no save on sleep (brew install sleepwatcher, then re-run)"
 
 .PHONY: iterm-profiles
 # Profiles share nearly all their keys, so the common ones live in base.json and
