@@ -18,7 +18,8 @@ apps=('bitwarden'
     'cyberduck'
     'docker'
     'font-hack'
-    'keepingyouawake'
+    # The stable Ice release crashes on macOS 26; the beta cask supports it.
+    'jordanbaird-ice@beta' # menu bar manager, keeps icons clear of the notch
     'iterm2'
     'kitty'
     'joplin'
@@ -41,6 +42,19 @@ for app in ${apps[@]}; do
         brew install ${app}
     fi
 done
+
+# Zzz shows when the Mac will sleep and keeps it awake. It has no release yet,
+# so build it from source (needs the Xcode Command Line Tools).
+if ask "$os: Install Zzz (sleep menu bar app)?" N; then
+    zzz_dir="$HOME/repos/github/dwmkerr/zzz/main"
+    [ -d "$zzz_dir" ] || git clone https://github.com/dwmkerr/zzz "$zzz_dir"
+    git -C "$zzz_dir" pull --ff-only
+    make -C "$zzz_dir" install
+    # Lid-closed sleep needs root; this rule avoids a password prompt each time.
+    if ask "$os: Let Zzz change lid-closed sleep without a password (sudo)?" N; then
+        make -C "$zzz_dir" sudoers
+    fi
+fi
 
 # Install Linux apps.
 apps=('coreutils'
