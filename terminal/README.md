@@ -31,6 +31,20 @@ infocmp -x xterm-kitty | ssh -T -o RemoteCommand=none <host> tic -x -o '~/.termi
 After that, `ssh <host>` from kitty works as from iTerm2, `Host air` from the
 iTerm2 profiles section included.
 
+## Ghostty
+
+`ghostty/config` mirrors the iTerm2 look (One Dark palette, Monaco 12,
+transparency, left option as Esc+). It is an additional terminal; iTerm2, tmux
+and the shells are unchanged. `make` links the files into `~/.config/ghostty`.
+
+Identities are overlay files, dwmkerr being the default. Open gaspode with:
+
+```bash
+open -na Ghostty --args --config-file=$HOME/.config/ghostty/gaspode
+```
+
+Colours come from `iTerm2/base.json`; change them there first, then here.
+
 ## OBS Terminal Recording Setup
 
 1. **OBS**: Create scene → Add "Window Capture" source → Select Terminal window

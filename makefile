@@ -25,6 +25,7 @@ link: # Creates symbolic links.
 	ln -sfn ${PWD}/tmux/resurrect-auto.sh ~/.tmux/resurrect-auto.sh
 	mkdir -p ~/.config/kitty && ln -sfn ${PWD}/terminal/kitty/kitty.conf ~/.config/kitty/kitty.conf
 	ln -sfn ${PWD}/terminal/kitty/macos-launch-services-cmdline ~/.config/kitty/macos-launch-services-cmdline
+	mkdir -p ~/.config/ghostty && ln -sfn ${PWD}/terminal/ghostty/config ~/.config/ghostty/config && ln -sfn ${PWD}/terminal/ghostty/dwmkerr ~/.config/ghostty/dwmkerr && ln -sfn ${PWD}/terminal/ghostty/gaspode ~/.config/ghostty/gaspode
 	ln -sfn ${PWD}/zsh/zshrc ~/.zshrc
 	ln -sfn ${PWD}/zsh/zshenv ~/.zshenv
 	ln -sfn ${PWD}/bash/bashrc ~/.bashrc
