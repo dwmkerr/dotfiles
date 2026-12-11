@@ -116,6 +116,16 @@ commits are what makes a mismatch visible.
 
 Each identity can have an iTerm2 profile in `terminal/iTerm2/`. Profiles run `identity <name> && tmux -L <socket> new-session -A -s <session>` as initial text, giving fully isolated tmux sessions per identity.
 
+## kitty sessions
+
+`kitty-identity <name>` opens a kitty window from `<name>.session`, found in
+`~/.shell.private.d/kitty/` first, then `terminal/kitty/sessions/`. The session
+sets `DOTFILES_IDENTITY` and colours on that window only, with `launch --env`
+and `--color`, and starts the identity's tmux server. All windows share one
+kitty instance, so cmd+backtick switches between them. Identities that should
+not be named publicly keep their session in `~/.shell.private.d/kitty/`, which
+`make private-files-backup` copies to S3.
+
 ## Future ideas
 
 - `identity init` command to scaffold new identities interactively

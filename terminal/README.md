@@ -20,6 +20,19 @@ kitty opens fullscreen in the current Space, with no slide animation.
 passes `--start-as=fullscreen` when kitty starts from the Dock or Spotlight.
 `cmd+enter` toggles fullscreen, as in iTerm2.
 
+Identities work like the iTerm2 profiles. `kitty-identity <name>` opens a
+window from `<name>.session`, looked up in `~/.shell.private.d/kitty` first and
+then in `kitty/sessions`. The session sets `DOTFILES_IDENTITY` and colours for
+that window only, and starts the identity's tmux server:
+
+```bash
+kitty-identity dwmkerr
+```
+
+Every window opens in one kitty instance (`--single-instance`, also passed from
+the Dock), because macOS treats separate kitty processes as separate apps and
+cmd+backtick cannot switch between them.
+
 kitty sets `TERM=xterm-kitty`, and SSH passes that to the remote machine. tmux
 there refuses to start without the matching terminfo entry, so copy it across
 once per remote host:
