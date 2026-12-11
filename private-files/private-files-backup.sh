@@ -107,11 +107,16 @@ for path in ~/.shell.private.d/iterm2/*.json; do
     queue_for_backup "${path}" "s3://${bucket}/identities/iterm2/"
 done
 
-# Private shell config that is not an identity: OAuth tokens, work profiles.
+# Private shell config that is not an identity: OAuth tokens, work profiles,
+# and folders such as service account keys. iterm2 is handled above, and the
+# glob skips dot folders such as .archived.
 for path in ~/.shell.private.d/*; do
-    [ -f "$path" ] || continue
-    case "$path" in *.identity) continue ;; esac
-    queue_for_backup "${path}" "s3://${bucket}/shell.private.d/"
+    case "$path" in *.identity|*/iterm2) continue ;; esac
+    if [ -f "$path" ]; then
+        queue_for_backup "${path}" "s3://${bucket}/shell.private.d/"
+    elif [ -d "$path" ]; then
+        queue_for_backup "${path}" "s3://${bucket}/shell.private.d/$(basename "$path")/" "--recursive"
+    fi
 done
 
 # Boxes config
