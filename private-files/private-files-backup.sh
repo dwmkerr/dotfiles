@@ -70,24 +70,20 @@ for path in ~/.config/gcloud/configurations/*; do
     queue_for_backup "${path}" "s3://${bucket}/config/gcloud/configurations/"
 done
 queue_for_backup ~/.config/gcloud/credentials.db "s3://${bucket}/config/gcloud/"
+queue_for_backup ~/.config/gcloud/application_default_credentials.json "s3://${bucket}/config/gcloud/"
 
 # AI configuration files
 queue_for_backup ~/.ai/config.yaml "s3://${bucket}/ai/"
 queue_for_backup ~/.ai/config.openai.yaml "s3://${bucket}/ai/"
 queue_for_backup ~/.ai/config.gemeni.yaml "s3://${bucket}/ai/"
 
-# Common dotfiles
+# The shell and vim rc files are symlinks into this repo, so only the git
+# config, which holds per-machine settings, needs a copy.
 queue_for_backup ~/.gitconfig "s3://${bucket}/git/"
-queue_for_backup ~/.bashrc "s3://${bucket}/shell/"
-queue_for_backup ~/.zshrc "s3://${bucket}/shell/"
-queue_for_backup ~/.vimrc "s3://${bucket}/vim/"
 
-# Neovim configurations (both traditional and modern)
-queue_for_backup ~/.config/nvim/init.vim "s3://${bucket}/nvim/"
-queue_for_backup ~/.config/nvim/init.lua "s3://${bucket}/nvim/"
-
-# Copy SSH keys and config.
+# Copy SSH keys and config. Symlinks are aliases for keys already copied.
 for path in ~/.ssh/*; do
+    [ -L "$path" ] && continue
     if [ -f "$path" ]; then
         queue_for_backup "${path}" "s3://${bucket}/ssh/"
     elif [ -d "$path" ]; then
@@ -121,6 +117,35 @@ done
 
 # Boxes config
 queue_for_backup ~/.boxes.json "s3://${bucket}/"
+
+# Tool credentials and API keys that cannot be recreated from this repo. Each
+# path is relative to the home folder and is stored under home/ at the same
+# path, so the restore script can sync home/ straight back into ~.
+home_paths=(
+    .appstoreconnect                            # App Store Connect API keys (.p8 downloads once) and signing certs
+    .cloudflared                                # Cloudflare tunnel cert and credentials
+    .boto                                       # Google Cloud Storage
+    .npmrc                                      # npm registry token
+    .mc/config.json                             # MinIO client
+    .terraform.d/credentials.tfrc.json          # Terraform Cloud token
+    .litellm-config.yaml                        # LiteLLM provider keys
+    .gitconfig-dwmkerr-agent                    # git identity for the agent account
+    .config/ai-gateway                          # AI gateway env
+    .config/dwmkerr/ga4-service-account.json    # Google Analytics service account
+    .config/neonctl/credentials.json            # Neon CLI
+    .config/gcloud-sylvi                        # second gcloud config for Sylvi
+    .pi/agent/auth.json                         # pi agent
+    .dorabot/gateway-token                      # dorabot gateway
+)
+for rel in "${home_paths[@]}"; do
+    path="$HOME/$rel"
+    if [ -d "$path" ]; then
+        # gcloud logs run to tens of MB and hold nothing worth restoring.
+        queue_for_backup "${path}" "s3://${bucket}/home/${rel}/" "--recursive --exclude 'logs/*'"
+    else
+        queue_for_backup "${path}" "s3://${bucket}/home/${rel}"
+    fi
+done
 
 echo ""
 echo "=== HOME DIRECTORY ANALYSIS ==="
