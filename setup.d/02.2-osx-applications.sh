@@ -43,17 +43,14 @@ for app in ${apps[@]}; do
     fi
 done
 
-# Zzz shows when the Mac will sleep and keeps it awake. It has no release yet,
-# so build it from source (needs the Xcode Command Line Tools).
+# Zzz shows when the Mac will sleep and keeps it awake. Use the cask rather than
+# a local build: only the signed release can run the lid-closed helper, so it
+# never needs a password or a sudoers rule. Homebrew refuses casks from third
+# party taps until the tap is trusted.
 if ask "$os: Install Zzz (sleep menu bar app)?" N; then
-    zzz_dir="$HOME/repos/github/dwmkerr/zzz/main"
-    [ -d "$zzz_dir" ] || git clone https://github.com/dwmkerr/zzz "$zzz_dir"
-    git -C "$zzz_dir" pull --ff-only
-    make -C "$zzz_dir" install
-    # Lid-closed sleep needs root; this rule avoids a password prompt each time.
-    if ask "$os: Let Zzz change lid-closed sleep without a password (sudo)?" N; then
-        make -C "$zzz_dir" sudoers
-    fi
+    brew tap dwmkerr/tools
+    brew trust dwmkerr/tools
+    brew install --cask dwmkerr/tools/zzz
 fi
 
 # Install Linux apps.
