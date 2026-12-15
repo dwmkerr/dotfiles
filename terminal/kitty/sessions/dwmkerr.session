@@ -1,0 +1,6 @@
+# dwmkerr identity: the personal GitHub account, default colours. Every shell
+# in the window's tmux server loads the identity, because identity.sh
+# auto-loads whatever DOTFILES_IDENTITY names and tmux passes it on.
+new_os_window
+cd ~/repos/github/dwmkerr/dotfiles
+launch --title dwmkerr --env DOTFILES_IDENTITY=dwmkerr /opt/homebrew/bin/tmux -L dwmkerr new-session -A -s dwmkerr

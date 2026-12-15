@@ -24,8 +24,7 @@ codex mcp add context7 --url https://mcp.context7.com/mcp
 codex mcp add notion --url https://mcp.notion.com/mcp
 
 # Browserdeck browser automation with named sessions
-codex mcp add browserdeck -- node \
-  ~/repos/github/dwmkerr/browserdeck/mcp/bin/playwright-browserdeck.mjs
+codex mcp add browserdeck -- npx -y @dwmkerr/browserdeck
 
 # Spotify (after completing the setup in the spotify skill)
 codex mcp add spotify -- node ~/repos/spotify-mcp-server/build/index.js
@@ -35,7 +34,14 @@ Remote servers may open an OAuth page while being added. If authentication is st
 
 ### Browserdeck sessions
 
-Install [Browserdeck](https://github.com/dwmkerr/browserdeck) and its local MCP dependencies before adding the server. The launcher starts `/Applications/Browserdeck.app` when needed; adjust the checkout path above if yours differs.
+Install [Browserdeck](https://github.com/dwmkerr/browserdeck) before adding the server. The launcher starts `/Applications/Browserdeck.app` when needed.
+
+On the machine where Browserdeck is developed, run the launcher from the clone and drive Browserdeck Dev (port 9224, its own profile) instead:
+
+```bash
+codex mcp add browserdeck --env BROWSERDECK_DEV=1 -- node \
+  ~/repos/github/gaspode/browserdeck/mcp/bin/playwright-browserdeck.mjs
+```
 
 Ask the agent to select a named session before browsing:
 

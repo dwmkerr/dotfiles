@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# kitty-identity <name>: open a kitty window in an identity, as the iTerm2
+# identity profiles do.
+#
+# The window opens in the one running kitty instance (--single-instance), so
+# cmd+` cycles through every kitty window; separate kitty processes are
+# separate apps to macOS and cmd+` cannot reach across them. The identity is
+# set per window by `launch --env` in the session file, not per instance.
+set -euo pipefail
+
+name="${1:?usage: kitty-identity <name>}"
+
+# Private sessions first, so an identity that should not be public can live
+# with its token in ~/.shell.private.d.
+session=""
+for dir in "$HOME/.shell.private.d/kitty" "$HOME/.config/kitty/sessions"; do
+    if [ -f "$dir/$name.session" ]; then
+        session="$dir/$name.session"
+        break
+    fi
+done
+if [ -z "$session" ]; then
+    echo "kitty-identity: no session '$name.session' in ~/.shell.private.d/kitty or ~/.config/kitty/sessions" >&2
+    exit 1
+fi
+
+# If no kitty is running, this call starts the instance, and every later window
+# inherits its environment. Clear any identity loaded in the calling shell so
+# a plain kitty window never carries another account's token.
+# identity.sh is written for interactive shells and reads unset variables.
+set +u
+# shellcheck source=/dev/null
+source "$HOME/.shell.functions.d/identity/identity.sh"
+_identity_clear_env
+set -u
+
+exec /Applications/kitty.app/Contents/MacOS/kitty --single-instance --detach --session "$session"

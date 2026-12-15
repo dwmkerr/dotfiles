@@ -1,0 +1,5 @@
+# gaspode identity: dark teal background, own tmux socket.
+background = #1f2436
+palette = 0=#1f2436
+env = DOTFILES_IDENTITY=gaspode
+command = /opt/homebrew/bin/bash --login -i -c "identity gaspode && exec tmux -L gaspode new-session -A -s gaspode"
