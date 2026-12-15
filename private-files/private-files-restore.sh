@@ -106,3 +106,14 @@ fi
 if ask "Restore '~/boxes.json'" N; then
     restore_safe "s3://${bucket}/boxes.json" ~/.boxes.json
 fi
+
+# Restore tool credentials and API keys, stored under home/ at their paths
+# relative to the home folder.
+echo -n "Restore tool credentials and API keys (App Store Connect, cloudflared, npm...)? (Warning, will overwrite existing) [y/n]: "
+read yesno
+if [[ $yesno =~ ^[Yy] ]]; then
+    aws s3 sync --profile "${profile}" "s3://${bucket}/home" "$HOME"
+    aws s3 ls --profile "${profile}" --recursive "s3://${bucket}/home/" \
+        | awk '{ sub(/^([^ ]+ +){3}home\//, ""); print }' \
+        | while read -r rel; do chmod 0600 "$HOME/$rel"; done
+fi
