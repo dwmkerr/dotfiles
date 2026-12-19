@@ -64,6 +64,9 @@ queue_for_backup ~/.aws/credentials "s3://${bucket}/aws/"
 # Azure CLI configuration and credentials.
 queue_for_backup ~/.azure/config "s3://${bucket}/azure/"
 
+# boxes CLI configuration. Private because some box commands hold passwords.
+queue_for_backup ~/.boxes.json "s3://${bucket}/boxes/"
+
 # Google Cloud CLI configuration and credentials.
 for path in ~/.config/gcloud/configurations/*; do
     [ -e "$path" ] || continue

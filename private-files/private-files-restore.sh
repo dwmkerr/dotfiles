@@ -33,6 +33,9 @@ restore_safe "s3://${bucket}/aws/credentials" "$HOME/.aws/"
 # Azure CLI configuration and credentials.
 restore_safe "s3://${bucket}/azure/config" "$HOME/.azure/"
 
+# boxes CLI configuration.
+restore_safe "s3://${bucket}/boxes/.boxes.json" "$HOME/"
+
 # Google Cloud CLI configuration and credentials.
 echo -n "Restore Google Cloud configuration and credentials? (Warning, will overwrite existing) [y/n]: "
 read yesno
