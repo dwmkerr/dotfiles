@@ -28,6 +28,12 @@ if ask "$os: Enable 'tap-to-click'?" N; then
     echo "         use 'Preferences > Trackpad' to set maually"
 fi
 
+# The value matches the System Settings slider, from 0 to 3. macOS only reads it
+# at login, so it applies after logging out, or at once if the slider is moved.
+if ask "$os: Set trackpad tracking speed to 1?" N; then
+    defaults write -g com.apple.trackpad.scaling -float 1
+fi
+
 if ask "$os: Set default view to 'List'?" N; then
     defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"; killall Finder
 fi
