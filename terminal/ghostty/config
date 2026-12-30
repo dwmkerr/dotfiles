@@ -1,0 +1,42 @@
+# Ghostty, kept visually in step with the iTerm2 profiles. Colours and font
+# come from terminal/iTerm2/base.json; change them there first, then here.
+# Identities live in the sibling files (dwmkerr, gaspode); dwmkerr is the
+# default. Open another with:
+#   open -na Ghostty --args --config-file=$HOME/.config/ghostty/gaspode
+
+# Plain Monaco, not MonacoNF: Ghostty ships Symbols Nerd Font as a fallback,
+# so the patched family is not needed and CoreText does not list it anyway.
+font-family = Monaco
+font-size = 12
+
+# One Dark (dwmkerr variant). Slot 0 is the background, set per identity.
+palette = 1=#e06c75
+palette = 2=#98c379
+palette = 3=#e5c07b
+palette = 4=#61afef
+palette = 5=#c678dd
+palette = 6=#56b6c2
+palette = 7=#abb2bf
+palette = 8=#767676
+palette = 9=#e06c75
+palette = 10=#98c379
+palette = 11=#e5c07b
+palette = 12=#61afef
+palette = 13=#c678dd
+palette = 14=#56b6c2
+palette = 15=#d7dae1
+foreground = #abb2bf
+cursor-color = #abb2bf
+selection-background = #323844
+selection-foreground = #abb2bf
+
+# Lighter than the iTerm profile: Ghostty blends more than iTerm at the same number.
+background-opacity = 0.92
+
+# Left option sends Esc+ as in iTerm, right option stays for accents.
+macos-option-as-alt = left
+
+shell-integration = bash
+window-save-state = never
+
+config-file = dwmkerr

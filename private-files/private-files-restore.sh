@@ -95,7 +95,11 @@ if [[ $yesno =~ ^[Yy] ]]; then
     dest="$HOME/.shell.private.d/"
     mkdir -p "${dest}"
     aws s3 sync --profile "${profile}" "s3://${bucket}/shell.private.d" "${dest}"
-    find "${dest}" -maxdepth 1 -type f -exec chmod 0600 {} \;
+    # S3 keeps no file modes. Lock down files in subfolders too (service account
+    # keys), and give scripts back the execute bit that kitty sessions need.
+    find "${dest}" -type d -exec chmod 0700 {} \;
+    find "${dest}" -type f -exec chmod 0600 {} \;
+    find "${dest}" -type f -name "*.sh" -exec chmod 0700 {} \;
 fi
 
 # Restore Boxes config.

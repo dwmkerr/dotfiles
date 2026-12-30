@@ -1,0 +1,5 @@
+# dwmkerr identity: same background as the iTerm profile, own tmux socket.
+background = #21252b
+palette = 0=#21252b
+env = DOTFILES_IDENTITY=dwmkerr
+command = /opt/homebrew/bin/bash --login -i -c "identity dwmkerr && exec tmux -L dwmkerr new-session -A -s dwmkerr"

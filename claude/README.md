@@ -109,10 +109,8 @@ claude mcp add playwright-edge --scope user -- npx -y @playwright/mcp@latest --b
 claude mcp add playwright-safari --scope user -- npx -y @playwright/mcp@latest --browser webkit
 
 # Browserdeck - Playwright against a supervised, session-isolated browser
-# Starts the hub if it is not already running; reuses it if it is. One session per
-# BROWSERDECK_SESSION value, each with its own cookies, so agents never share logins.
-claude mcp add browserdeck --scope user --env BROWSERDECK_SESSION=dave \
-  -- node ~/repos/github/dwmkerr/browserdeck/mcp/bin/playwright-browserdeck.mjs
+# Starts /Applications/Browserdeck.app if it is not running; reuses it if it is.
+claude mcp add browserdeck --scope user -- npx -y @dwmkerr/browserdeck
 
 # Spotify - Playlist + playback management (needs local server + dev app)
 # Setup: clone marcelmarais/spotify-mcp-server, npm install && npm run build,
@@ -138,20 +136,27 @@ Unmodified `@playwright/mcp`, pointed at a local browser that supervises it rath
 than at a raw Chromium. Agents keep the tools they already use; the difference is
 underneath.
 
-- **One session per agent.** `BROWSERDECK_SESSION` names it. Each gets its own cookie
-  jar, so a mail agent and a social agent never share a login, and an agent keeps its
-  logins between runs.
+- **One session per task.** The agent calls `browser_session({ name: "research" })`.
+  Each session has its own cookie jar, so a mail agent and a social agent never share
+  a login, and a session keeps its logins between runs. Reusing a name shares it.
 - **An agent sees only its own tabs.** Not the other sessions, not the app's own UI.
 - **Every action is logged and attributed** to the agent that issued it, rather than
   guessed at from timing.
 - **The window never steals focus.** Agent activity does not interrupt what you are
   doing. There is a "Keep window on top" toggle for when you do want to watch.
 
-The launcher starts the hub if nothing is running and reuses it otherwise, so there
-is no separate thing to start first. Add a second entry with a different
-`BROWSERDECK_SESSION` to give another agent its own isolated session.
+The launcher starts the app if nothing is running and reuses it otherwise, so there
+is no separate thing to start first.
 
-Source: `~/repos/github/dwmkerr/browserdeck`.
+**On the machine where Browserdeck is developed**, run the launcher from the clone
+and drive Browserdeck Dev (port 9224, its own profile) instead of the installed app:
+
+```bash
+claude mcp add browserdeck --scope user --env BROWSERDECK_DEV=1 \
+  -- node ~/repos/github/gaspode/browserdeck/mcp/bin/playwright-browserdeck.mjs
+```
+
+Source: [dwmkerr/browserdeck](https://github.com/dwmkerr/browserdeck).
 
 ## Shell Autocomplete
 

@@ -1,0 +1,6 @@
+# gaspode identity: the Gaspode GitHub account, dark navy background as in the
+# iTerm2 and Ghostty gaspode profiles. Every shell in the window's tmux server
+# loads the identity, because identity.sh auto-loads whatever DOTFILES_IDENTITY
+# names and tmux passes it on.
+new_os_window
+launch --title gaspode --env DOTFILES_IDENTITY=gaspode --color background=#1f2436 --color color0=#1f2436 /opt/homebrew/bin/tmux -L gaspode new-session -A -s gaspode

@@ -140,6 +140,7 @@ nnoremap <leader>x :%bd\|e#\|bd#<cr>
 " Map leader s to save.
 nnoremap <leader>s :w<cr>
 inoremap <leader>s <C-c>:w<cr>
+inoremap <C-s> <Esc>:w<cr>
 
 
 " Tell search and other tools to ignore files that we don't want to search.
