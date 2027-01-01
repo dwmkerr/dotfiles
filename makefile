@@ -23,6 +23,7 @@ link: # Creates symbolic links.
 	ln -sfn ${PWD}/tmux/tmux.conf ~/.tmux.conf
 	mkdir -p ~/.tmux
 	ln -sfn ${PWD}/tmux/resurrect-auto.sh ~/.tmux/resurrect-auto.sh
+	ln -sfn ${PWD}/tmux/themes ~/.tmux/themes
 	mkdir -p ~/.config/kitty && ln -sfn ${PWD}/terminal/kitty/kitty.conf ~/.config/kitty/kitty.conf
 	ln -sfn ${PWD}/terminal/kitty/macos-launch-services-cmdline ~/.config/kitty/macos-launch-services-cmdline
 	ln -sfn ${PWD}/terminal/kitty/sessions ~/.config/kitty/sessions

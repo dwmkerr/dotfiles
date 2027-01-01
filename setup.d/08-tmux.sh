@@ -10,6 +10,7 @@ if ask "$os: Install/Update tmux?" Y; then
     ensure_symlink "$(pwd)/tmux/tmux.conf" "$HOME/.tmux.conf"
     mkdir -p "$HOME/.tmux"
     ensure_symlink "$(pwd)/tmux/resurrect-auto.sh" "$HOME/.tmux/resurrect-auto.sh"
+    ensure_symlink "$(pwd)/tmux/themes" "$HOME/.tmux/themes"
 fi
 
 # Install the TMux Plugin Manager.
