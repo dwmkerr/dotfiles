@@ -34,6 +34,14 @@ if ask "$os: Set trackpad tracking speed to 1?" N; then
     defaults write -g com.apple.trackpad.scaling -float 1
 fi
 
+# Control Center reads these per-host keys, 18 is 'Always Show in Menu Bar'. By
+# default sound only shows when active, and bluetooth does not show at all.
+if ask "$os: Show Bluetooth and Sound in the menu bar?" N; then
+    defaults -currentHost write com.apple.controlcenter Bluetooth -int 18
+    defaults -currentHost write com.apple.controlcenter Sound -int 18
+    killall ControlCenter
+fi
+
 if ask "$os: Set default view to 'List'?" N; then
     defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"; killall Finder
 fi
